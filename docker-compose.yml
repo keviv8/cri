@@ -1,0 +1,56 @@
+services:
+
+  neo4j:
+    image: neo4j:5.14.0-community
+    container_name: cri-neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/testpassword
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p testpassword 'RETURN 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: ./gateway
+    ports:
+      - "8000:8000"
+
+  void-service:
+    build:
+      context: ./void_service
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./void_service:/app
+
+  mind-service:
+    build:
+      context: ./mind_service
+    ports:
+      - "8002:8002"
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8003:8003"
+
+  dashboard:
+    build:
+      context: ./dashboard
+    ports:
+      - "8005:8005"
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
