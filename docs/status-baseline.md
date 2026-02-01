@@ -59,3 +59,36 @@
 - POST `/users/?username=...` → 200 `{"message":"User '<name>' created."}`.
 - POST `/sessions/?session_id=...&username=...` → 200 `{"message":"Session '<id>' started."}` (requires existing user).
 - GET `/users/{username}/sessions` → 200 JSON array of session nodes (includes Neo4j datetime structure).
+
+## Session Definition (Current Implementation)
+- Definition is split: V.O.I.D. sessions are ephemeral RNG streams held in-memory; Backend sessions are Neo4j nodes created explicitly via backend API. There is no linkage between the two.
+
+**Lifecycle (observed run 2026-01-28 21:58 UTC, session_id=`session_stepd`)**
+- GET `/token` (gateway) → 200 (JWT issued; redacted).
+- POST `/void/session/start` via gateway with `{"session_id":"session_stepd","duration":3}` → 200 `{"message":"Session session_stepd started."}`; spawns thread writing to shared `rng_sessions`.
+- After ~2s:
+  - GET `/void/session/session_stepd/data` (void) → 200 `{"sequence":"100"}`.
+  - GET `/void/session/stream?session_id=session_stepd` (void) → 200 `{"bits":"100"}`.
+- GET `/void/visualizations` via gateway (JWT) → 200 `{"message":"Visualization generated"}`; side effect: writes RNG CSV/PNG under `/app/data` (appears as `void_service/data/rng_data.csv` and `binary_chart.png` locally; left uncommitted).
+- POST `/void/session/stop?session_id=session_stepd` (void) → 500 Internal Server Error (no body). Stop endpoint currently fails due to CSV save path assumptions.
+
+**Data shapes**
+- Start request: JSON `{"session_id": string, "duration": int?}` (duration default 60 in code). Response: `{"message": "... started."}`.
+- Live data: `{"sequence": "<bits>"}` from `/void/session/{session_id}/data`; `{"bits": "<bits>"}` from `/void/session/stream?session_id=...`.
+- Visualization: `{"message":"Visualization generated"}`; writes RNG CSV/plot to `/app/data` inside void-service container (mapped into repo workspace, not committed).
+- Stop: intended to save RNG CSV via `/app/data/<session>.csv`; currently returns 500.
+
+**Persistence boundaries**
+- V.O.I.D.: session state kept in-memory in `shared_state.rng_sessions` only; bits are strings of 0/1. Persistence attempts target container path `/app/data` (CSV/PNG), but stop endpoint fails; generated files are artifacts only.
+- Backend: sessions are created via backend API only; stored in Neo4j with properties `id`, `startTime`, related from `(:User)-[:STARTS]->(:Session)`. No RNG bits or VOID linkage stored.
+- Gateway: proxies VOID/MIND endpoints; does not persist session metadata.
+
+**Neo4j verification (post backend API calls)**
+- Labels/counts: `User:1`, `Session:1`.
+- Sample Session node: `{id: "baseline_session", startTime: 2026-01-28T17:49:45.708Z}`.
+- Relationships: `(:User)-[:STARTS]->(:Session)` count 1.
+
+**Known issues**
+- `/void/session/stop` fails with 500 (CSV save path expectations).
+- VOID sessions are not persisted to backend/Neo4j; session IDs are independent between VOID and backend.
+- Generated CSV/PNG artifacts from visualization land in `void_service/data/` and are left uncommitted.
