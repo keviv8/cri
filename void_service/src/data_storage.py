@@ -70,3 +70,71 @@ def list_sessions_with_meta() -> list[dict]:
             out.append(json.load(f))
     out.sort(key=lambda m: m["start_time"], reverse=True)
     return out
+
+
+def compare_by_type() -> dict:
+    """Walk sessions/ and aggregate descriptive stats grouped by session_type.
+
+    Returns a dict with two keys:
+      - "by_type": one entry per session type with session_count, total_bits,
+        ones_count, zeros_count, and proportion_ones (null when total_bits == 0).
+      - "sessions": per-session details sorted by start_time descending.
+
+    Reads each session's meta.json for type/bit_count and each sequence.csv
+    to count the actual ones. No interpretation, no significance labels."""
+    sessions_dir = "/app/data/sessions"
+    types = ["baseline", "meditative", "control"]
+    by_type = {
+        t: {"session_count": 0, "total_bits": 0, "ones_count": 0}
+        for t in types
+    }
+    sessions_detail: list[dict] = []
+
+    if not os.path.exists(sessions_dir):
+        for t in types:
+            by_type[t]["zeros_count"] = 0
+            by_type[t]["proportion_ones"] = None
+        return {"by_type": by_type, "sessions": sessions_detail}
+
+    for session_id in os.listdir(sessions_dir):
+        meta_path = os.path.join(sessions_dir, session_id, "meta.json")
+        csv_path = os.path.join(sessions_dir, session_id, "sequence.csv")
+        if not os.path.exists(meta_path) or not os.path.exists(csv_path):
+            continue
+
+        with open(meta_path) as f:
+            meta = json.load(f)
+
+        session_type = meta.get("session_type")
+        if session_type not in by_type:
+            continue
+
+        with open(csv_path) as f:
+            reader = csv.reader(f)
+            next(reader, None)  # skip header
+            ones = sum(1 for row in reader if len(row) >= 2 and row[1] == "1")
+
+        bit_count = meta.get("bit_count", 0)
+        by_type[session_type]["session_count"] += 1
+        by_type[session_type]["total_bits"] += bit_count
+        by_type[session_type]["ones_count"] += ones
+
+        sessions_detail.append({
+            "session_id": meta["session_id"],
+            "session_type": session_type,
+            "bit_count": bit_count,
+            "ones_count": ones,
+            "start_time": meta["start_time"],
+        })
+
+    for t in types:
+        bucket = by_type[t]
+        bucket["zeros_count"] = bucket["total_bits"] - bucket["ones_count"]
+        bucket["proportion_ones"] = (
+            bucket["ones_count"] / bucket["total_bits"]
+            if bucket["total_bits"] > 0
+            else None
+        )
+
+    sessions_detail.sort(key=lambda s: s["start_time"], reverse=True)
+    return {"by_type": by_type, "sessions": sessions_detail}

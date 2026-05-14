@@ -8,6 +8,7 @@ from fastapi import APIRouter, FastAPI, HTTPException
 from pydantic import BaseModel
 
 from src.data_storage import (
+    compare_by_type,
     list_sessions_with_meta,
     save_session_meta,
     save_session_notes,
@@ -122,6 +123,13 @@ def visualize_session(session_id: str):
 def list_sessions():
     """Return the on-disk session inventory, newest first."""
     return {"sessions": list_sessions_with_meta()}
+
+
+@void_api.get("/comparison")
+def comparison():
+    """Return descriptive stats grouped by session_type plus per-session details.
+    Walks the sessions/ folder; no interpretation, no significance labels."""
+    return compare_by_type()
 
 
 app.include_router(void_api)
