@@ -3,8 +3,9 @@ import os
 import matplotlib.pyplot as plt
 
 
-def plot_binary_distribution(bits: list[int], session_id: str) -> str:
-    """Plot the session's bit distribution as a 0-vs-1 bar chart, saved as data/<session_id>.png."""
+def plot_binary_distribution(bits: list[int], session_id: str, session_type: str) -> str:
+    """Plot the session's bit distribution as a 0-vs-1 bar chart, saved as data/<session_id>.png.
+    The session_type appears in the title so plots from different types are visually distinguishable."""
     ones = sum(bits)
     zeros = len(bits) - ones
 
@@ -12,7 +13,7 @@ def plot_binary_distribution(bits: list[int], session_id: str) -> str:
     plt.bar(["0", "1"], [zeros, ones])
     plt.xlabel("Bit")
     plt.ylabel("Count")
-    plt.title(f"Session {session_id} — bit distribution (n={len(bits)})")
+    plt.title(f"Session {session_id} — {session_type} — bit distribution (n={len(bits)})")
 
     file_path = os.path.join("/app/data", f"{session_id}.png")
     plt.savefig(file_path)

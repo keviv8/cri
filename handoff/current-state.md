@@ -2,7 +2,7 @@
 
 A snapshot of where the project actually is. If this file is stale, that's a bug worth fixing.
 
-**Last updated:** 2026-05-14 (exec-0002-fix-void-persistence)
+**Last updated:** 2026-05-14 (exec-0003-session-types-and-intention)
 
 ## What runs
 
@@ -10,7 +10,9 @@ A snapshot of where the project actually is. If this file is stale, that's a bug
 
 - V.O.I.D. on 8001 (container `cri-void`)
 - V.O.I.D. exposes `/void/start`, `/void/session/{id}/data`, `/void/session/stream`, `/void/session/stop`, `/void/session/{id}/visualization`
-- A stopped session's bits are saved to `void_service/data/<session_id>.csv` with per-second timestamps reconstructed from session start; the visualization endpoint plots that session's bits to `<session_id>.png`
+- `/void/start` requires `session_type` (`baseline` | `meditative` | `control`) and accepts an optional `intention` string. Missing or invalid `session_type` returns 422.
+- `/void/session/stop` takes a JSON body `{"session_id": "...", "notes": "..."}` (notes optional). A stopped session writes both `void_service/data/<id>.csv` (per-second timestamps from session start) and `void_service/data/<id>.meta.json` (session_type, intention, notes, start_time, ended_at, bit_count).
+- The visualization endpoint plots the session's bits to `<session_id>.png` with the session type in the title.
 - The gateway, M.I.N.D., backend, Neo4j, and separate dashboard are no longer part of the runtime — see *What's deferred* below
 
 See [../README.md](../README.md) for the running-it details as they stand today.
@@ -21,8 +23,8 @@ These are V.O.I.D. behaviors that contradict the project's stated purpose:
 
 - ~~`stop_session` discards the live bits from the running session and generates 60 fresh random bits to save instead~~ — fixed in `exec-0002`
 - ~~`/visualizations` does the same — generates throwaway data rather than plotting what actually ran~~ — fixed in `exec-0002` (now `/void/session/{id}/visualization`)
-- Session type (baseline / meditative / control) does not exist as a field; the doctrine requires it (§11.1)
-- No intention capture, no post-session notes; the doctrine asks for both (§5.3, §5.4)
+- ~~Session type (baseline / meditative / control) does not exist as a field; the doctrine requires it (§11.1)~~ — added in `exec-0003`
+- ~~No intention capture, no post-session notes; the doctrine asks for both (§5.3, §5.4)~~ — added in `exec-0003`
 
 ## What's planned — phase 1 (current)
 
@@ -31,7 +33,7 @@ Bring the running system into accord with the doctrine. The full plan: [../instr
 - ~~Prune `docker-compose.yml` to V.O.I.D. only~~ — done in `exec-0001`
 - ~~Archive gateway, M.I.N.D., backend, Neo4j, and the separate dashboard on a `platform-archive` branch~~ — done in `exec-0001`
 - ~~Fix the persist/visualize bugs so a session is saved as itself~~ — done in `exec-0002`
-- Add `session_type`, `intention`, and `notes` to the session model (`exec-0003`)
+- ~~Add `session_type`, `intention`, and `notes` to the session model~~ — done in `exec-0003`
 - Switch persistence to per-session sidecar folders (`exec-0004`; see [../instructions/phase1/storage-decision.md](../instructions/phase1/storage-decision.md))
 - Add a minimal comparison view across session types (`exec-0005`)
 - Serve a small local HTML page from V.O.I.D. itself; retire the separate dashboard service (`exec-0006`)
