@@ -33,6 +33,14 @@ Every Planning Claude Code session in this repo ("Dialogue") operates under thes
 
 If you find yourself wanting to do any of these, you've crossed into Execution territory — surface it to the user and draft a prompt pack instead.
 
+## When drafting prompt packs
+
+A pack you write becomes the runtime contract for the next Do session. A few drafting hygiene rules emerged from real Do feedback:
+
+- **Check git tracking before specifying file sweeps.** If a pack will `rm` files, run `git ls-files <those paths>` while drafting. Tracked files produce git-visible deletions when removed; the pack's expected staged set in step 10 must include them, or Do will encounter unexpected staged deletions at runtime. Surprising Do at runtime wastes a round-trip.
+- **Stage by name, not by glob.** A pack telling Do `rm void_service/data/*.csv` invites surprise; `rm -f <file1> <file2> ...` (each listed individually) keeps the blast radius visible at read time. Same rule applies to `git add` instructions.
+- **State the expected `git status` outcome in step 10.** A pack that says "expect seven files staged" makes drift visible immediately. A pack that's silent makes drift invisible until review. Whenever possible, predict the exact staged set.
+
 ## Close-out
 
 Every Planning session ends with three things:
