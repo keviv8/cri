@@ -18,7 +18,9 @@ The suggested sequencing from [../pruning-plan.md](../pruning-plan.md):
 4. [`exec-0004-sidecar-storage.md`](exec-0004-sidecar-storage.md) — landed (`d47e255`, 2026-05-14)
 5. [`exec-0005-comparison-view.md`](exec-0005-comparison-view.md) — landed (`397994d`, 2026-05-14)
 6. [`exec-0006-local-html-ui.md`](exec-0006-local-html-ui.md) — landed (`bdf740d`, 2026-05-14)
-7. [`exec-0007-readme-rewrite.md`](exec-0007-readme-rewrite.md) — drafted, ready to run
-8. `exec-0008-stream-cleanup` — to draft after `exec-0007` lands (retire `/void/session/stream`, redundant since `exec-0002`)
+7. [`exec-0007-readme-rewrite.md`](exec-0007-readme-rewrite.md) — landed (`7ce324c`, 2026-05-14)
+8. [`exec-0008-stream-cleanup.md`](exec-0008-stream-cleanup.md) — drafted, ready to run
+
+After `exec-0008` lands, phase 1 is closeable on its original list. A short closure Dialogue — likely `plan-0009-phase-1-close` — will audit [../../../handoff/current-state.md](../../../handoff/current-state.md), update [../../../handoff/phases.md](../../../handoff/phases.md), and name what comes next.
 
 These are drafted one at a time, in planning threads (Dialogue), as each one approaches. Every pack assumes the rules in [../../execution-common.md](../../execution-common.md) are already read at the start of the session.
