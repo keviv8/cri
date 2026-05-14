@@ -60,3 +60,6 @@ htmlcov/
 # Project outputs
 data/*.csv
 visualizations/*.png
+
+# CRI planning — private origin record (kept locally, not for the public repo)
+threads/0000-the-long-night.md

@@ -1,0 +1,23 @@
+# Phase 1 prompt packs
+
+Execution prompt packs for phase 1 live here. Each pack is a self-contained brief for a fresh Execution Claude Code session.
+
+A pack's filename matches the execution thread it produces. For example:
+
+- `exec-0001-archive-and-prune-compose.md` produces `../../../threads/phase1/exec-0001-archive-and-prune-compose.md`
+
+The skeleton each pack starts from is [../../_template-prompt-pack.md](../../_template-prompt-pack.md).
+
+## Packs for phase 1
+
+The suggested sequencing from [../pruning-plan.md](../pruning-plan.md):
+
+1. [`exec-0001-archive-and-prune-compose.md`](exec-0001-archive-and-prune-compose.md) — drafted, ready to run
+2. `exec-0002-fix-void-persistence` — to draft
+3. `exec-0003-session-types-and-intention` — to draft
+4. `exec-0004-sidecar-storage` — to draft
+5. `exec-0005-comparison-view` — to draft
+6. `exec-0006-local-html-ui` — to draft
+7. `exec-0007-readme-rewrite` — to draft
+
+These are drafted one at a time, in planning threads (Dialogue), as each one approaches. Every pack assumes the rules in [../../execution-common.md](../../execution-common.md) are already read at the start of the session.
