@@ -13,8 +13,8 @@ The skeleton each pack starts from is [../../_template-prompt-pack.md](../../_te
 The suggested sequencing from [../pruning-plan.md](../pruning-plan.md):
 
 1. [`exec-0001-archive-and-prune-compose.md`](exec-0001-archive-and-prune-compose.md) — landed (`9f47da7`, 2026-05-14)
-2. [`exec-0002-fix-void-persistence.md`](exec-0002-fix-void-persistence.md) — drafted, ready to run
-3. `exec-0003-session-types-and-intention` — to draft
+2. [`exec-0002-fix-void-persistence.md`](exec-0002-fix-void-persistence.md) — landed (`be6e52d`, 2026-05-14)
+3. [`exec-0003-session-types-and-intention.md`](exec-0003-session-types-and-intention.md) — drafted, ready to run
 4. `exec-0004-sidecar-storage` — to draft
 5. `exec-0005-comparison-view` — to draft
 6. `exec-0006-local-html-ui` — to draft
