@@ -17,19 +17,21 @@ Every Execution Claude Code session in this repo ("Do") operates under these rul
 
 ## Pre-flight: working-tree state
 
-Before running your pack's substantive steps, check the working tree for **uncommitted Planning artifacts**.
+Before running your pack's substantive steps, check the working tree.
 
-Planning threads in this repo intentionally do not commit. Their output — files under `handoff/`, `instructions/`, `threads/`, `output/`, `docs/`, and `.gitignore` changes that came from a Planning thread — lands on disk for the next Execution session to commit. This keeps Planning purely reversible and concentrates all git mechanics in Execution.
+**Normal case.** Planning threads commit their own artifacts at close (see [dialogue-common.md](dialogue-common.md) — *Close-out*). So the working tree at the start of every Execution session should be clean. If `git status` is clean, proceed to the pack's substantive steps.
 
-In pre-flight:
+**Defensive fallback.** If `git status` shows uncommitted Planning artifacts (files under `handoff/`, `instructions/`, `threads/`, `output/`, `docs/`, or `.gitignore` changes from a Planning thread), you've inherited a Dialogue close-out that didn't complete. Don't blame the prior session — just stabilize. Make a separate prep commit before proceeding to the pack's own work:
 
-1. Run `git status`.
-2. Identify uncommitted files that match the Planning-artifact pattern above. (Modified runtime artifacts — e.g., files under `void_service/data/` — are **not** Planning artifacts; leave them alone unless your pack says otherwise.)
-3. If found, **make a separate prep commit before proceeding to the pack's own work**. The commit message should reference the Planning thread that produced the artifacts (e.g., `scaffold per plan-NNNN-<slug>`).
-4. Stage by name (directories are fine): `git add handoff/ instructions/ ...`. Don't use `git add -A` or `git add .`.
-5. Note the prep commit in your thread file's *Decisions* section at the end.
+1. Stage by name (directories are fine): `git add handoff/ instructions/ ...`. Don't use `git add -A` or `git add .`.
+2. Commit message: `prep: scaffold per plan-NNNN-<slug>` (or similar), with the Co-Authored-By trailer.
+3. Note the prep commit in your thread file's *Decisions* section at the end.
 
-If a pack's "What to do" includes its own prep step, follow the pack. If it's silent on this and there are uncommitted Planning artifacts, do the prep commit anyway.
+Modified runtime artifacts (e.g., files under `void_service/data/`) are **not** Planning artifacts; leave them alone unless your pack says otherwise.
+
+If your pack's "What to do" includes its own prep step, follow the pack.
+
+When checking container state in pre-flight, prefer `docker-compose ps -a` over `docker-compose ps`. The latter only lists *running* containers; stopped-but-not-removed containers are invisible until `docker-compose down` is called, which can make the pre-prune state look cleaner than it actually is.
 
 ## Discipline
 

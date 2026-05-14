@@ -4,11 +4,12 @@ CRI uses Claude Code as a thinking and execution partner. Work is split into two
 
 ## Planning sessions
 
-A Planning session produces planning artifacts only. It can read freely; it can create files under [`threads/`](../threads/), [`instructions/`](../instructions/), [`output/`](../output/), and [`handoff/`](../handoff/). It **does not**:
+A Planning session ("Dialogue") produces planning artifacts and **commits them at close**. The full rules are in [dialogue-common.md](dialogue-common.md). It can read freely; it can create files under [`threads/`](../threads/), [`instructions/`](../instructions/), [`output/`](../output/), [`handoff/`](../handoff/), and [`docs/`](../docs/). It **does not**:
 
 - edit V.O.I.D. or any other service code
 - change `docker-compose.yml`
-- delete services, branches, commits, or volumes
+- create, delete, or push branches
+- delete commits or rewrite history
 - run destructive shell commands
 
 The output of a Planning session is:
@@ -16,6 +17,9 @@ The output of a Planning session is:
 - a thread file at `threads/phaseN/plan-NNNN-<slug>.md` distilling the conversation
 - any durable decisions added or updated under `instructions/phaseN/`
 - if the next move is execution, a prompt pack at `instructions/phaseN/prompt-packs/exec-NNNN-<slug>.md`
+- **one close-out commit** bundling all of the above, with message `phase N, plan-NNNN: <short>` (see [dialogue-common.md](dialogue-common.md) — *Close-out*)
+
+The close-out commit is what gives Do sessions a clean tree to start from.
 
 ## Execution sessions
 
