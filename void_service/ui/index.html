@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V.O.I.D.</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>V.O.I.D.</h1>
+      <p class="subtitle">a local instrument</p>
+    </header>
+
+    <section id="new-session" class="card">
+      <h2>New session</h2>
+      <form id="start-form">
+        <label>
+          Session id
+          <input type="text" name="session_id" required>
+        </label>
+        <label>
+          Type
+          <select name="session_type" required>
+            <option value="baseline">baseline</option>
+            <option value="meditative">meditative</option>
+            <option value="control">control</option>
+          </select>
+        </label>
+        <label>
+          Intention
+          <input type="text" name="intention" placeholder="(optional)">
+        </label>
+        <label>
+          Duration (seconds)
+          <input type="number" name="duration" value="60" min="1">
+        </label>
+        <button type="submit">Start</button>
+      </form>
+    </section>
+
+    <section id="active-session" class="card hidden">
+      <h2>Active session</h2>
+      <p class="meta">
+        <span id="active-id"></span>
+        <span class="dot">·</span>
+        <span id="active-type"></span>
+        <span class="dot">·</span>
+        <span id="active-elapsed">0</span><span class="muted">s</span>
+        <span class="dot">·</span>
+        <span id="active-bitcount">0</span><span class="muted"> bits</span>
+      </p>
+      <pre id="active-bits"></pre>
+      <form id="stop-form">
+        <label>
+          Notes
+          <textarea name="notes" rows="3" placeholder="(optional reflection)"></textarea>
+        </label>
+        <button type="submit">Stop</button>
+      </form>
+    </section>
+
+    <section id="past-sessions" class="card">
+      <h2>Past sessions</h2>
+      <button id="refresh-sessions" class="secondary">Refresh</button>
+      <ul id="sessions-list"></ul>
+    </section>
+
+    <section id="session-detail" class="card hidden">
+      <h2>Session detail</h2>
+      <p id="detail-summary" class="meta"></p>
+      <pre id="detail-meta"></pre>
+      <div id="detail-notes-wrapper" class="hidden">
+        <h3>Notes</h3>
+        <div id="detail-notes"></div>
+      </div>
+      <img id="detail-png" alt="">
+      <button id="close-detail" class="secondary">Close</button>
+    </section>
+
+    <section id="comparison" class="card">
+      <h2>Comparison</h2>
+      <button id="refresh-comparison" class="secondary">Refresh</button>
+      <div id="comparison-content"></div>
+    </section>
+
+    <footer>
+      <p>
+        <a href="/healthz" target="_blank">health</a>
+        <span class="dot">·</span>
+        <a href="/docs" target="_blank">api</a>
+      </p>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

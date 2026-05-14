@@ -138,3 +138,33 @@ def compare_by_type() -> dict:
 
     sessions_detail.sort(key=lambda s: s["start_time"], reverse=True)
     return {"by_type": by_type, "sessions": sessions_detail}
+
+
+def read_session_from_disk(session_id: str) -> Optional[dict]:
+    """Read a session's full state from disk. Returns {meta, bits, notes}
+    where notes is None if no notes.md exists. Returns None if the session
+    folder or its meta.json doesn't exist."""
+    folder = os.path.join("/app/data/sessions", session_id)
+    meta_path = os.path.join(folder, "meta.json")
+    csv_path = os.path.join(folder, "sequence.csv")
+    notes_path = os.path.join(folder, "notes.md")
+
+    if not os.path.exists(meta_path):
+        return None
+
+    with open(meta_path) as f:
+        meta = json.load(f)
+
+    bits = ""
+    if os.path.exists(csv_path):
+        with open(csv_path) as f:
+            reader = csv.reader(f)
+            next(reader, None)  # skip header
+            bits = "".join(row[1] for row in reader if len(row) >= 2)
+
+    notes = None
+    if os.path.exists(notes_path):
+        with open(notes_path) as f:
+            notes = f.read()
+
+    return {"meta": meta, "bits": bits, "notes": notes}
