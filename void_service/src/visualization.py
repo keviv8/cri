@@ -1,25 +1,20 @@
-import matplotlib.pyplot as plt
 import os
 
+import matplotlib.pyplot as plt
 
-def plot_binary_distribution(data: list, filename: str = "binary_chart.png"):
-    """
-    Plots a bar chart of 0s vs. 1s and saves it.
 
-    :param data: List of 0s and 1s.
-    :param filename: Filename for saving the image.
-    """
-    ones_count = sum(data)
-    zeros_count = len(data) - ones_count
+def plot_binary_distribution(bits: list[int], session_id: str) -> str:
+    """Plot the session's bit distribution as a 0-vs-1 bar chart, saved as data/<session_id>.png."""
+    ones = sum(bits)
+    zeros = len(bits) - ones
 
     plt.figure(figsize=(6, 4))
-    plt.bar(["0s (Random)", "1s (Intended)"], [zeros_count, ones_count], color=["red", "blue"])
-    plt.xlabel("Outcome")
+    plt.bar(["0", "1"], [zeros, ones])
+    plt.xlabel("Bit")
     plt.ylabel("Count")
-    plt.title("Intentional Influence on RNG")
+    plt.title(f"Session {session_id} — bit distribution (n={len(bits)})")
 
-    file_path = os.path.join("/app/data", filename)
+    file_path = os.path.join("/app/data", f"{session_id}.png")
     plt.savefig(file_path)
     plt.close()
-
-    print(f"Visualization saved to {file_path}")
+    return file_path

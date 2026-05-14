@@ -1,21 +1,16 @@
 import csv
-import os
 import datetime
+import os
 
 
-def save_to_csv(data: list, filename: str = "rng_data.csv"):
-    """
-    Saves a list of 0s and 1s with timestamps to a CSV file.
-
-    :param data: List of 0s and 1s.
-    :param filename: Filename to save data.
-    """
-    file_path = os.path.join("/app/data", filename)
-
-    with open(file_path, mode='w', newline='') as file:
-        writer = csv.writer(file)
-        writer.writerow(["timestamp", "value"])  # Header row
-        for value in data:
-            writer.writerow([datetime.datetime.now().isoformat(), value])
-
-    print(f"Data successfully saved to {file_path}")
+def save_session_to_csv(session_id: str, start_time: datetime.datetime, bits: str) -> str:
+    """Write the session's bits to data/<session_id>.csv with per-second timestamps
+    reconstructed from start_time."""
+    file_path = os.path.join("/app/data", f"{session_id}.csv")
+    with open(file_path, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["timestamp", "value"])
+        for i, bit in enumerate(bits):
+            ts = start_time + datetime.timedelta(seconds=i)
+            writer.writerow([ts.isoformat(), bit])
+    return file_path

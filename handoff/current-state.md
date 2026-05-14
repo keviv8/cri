@@ -2,14 +2,15 @@
 
 A snapshot of where the project actually is. If this file is stale, that's a bug worth fixing.
 
-**Last updated:** 2026-05-14 (exec-0001-archive-and-prune-compose)
+**Last updated:** 2026-05-14 (exec-0002-fix-void-persistence)
 
 ## What runs
 
 `docker-compose up --build` brings up a single service:
 
 - V.O.I.D. on 8001 (container `cri-void`)
-- V.O.I.D. exposes `/void/start`, `/void/session/{id}/data`, `/void/session/stream`, `/void/session/stop`, `/void/visualizations`
+- V.O.I.D. exposes `/void/start`, `/void/session/{id}/data`, `/void/session/stream`, `/void/session/stop`, `/void/session/{id}/visualization`
+- A stopped session's bits are saved to `void_service/data/<session_id>.csv` with per-second timestamps reconstructed from session start; the visualization endpoint plots that session's bits to `<session_id>.png`
 - The gateway, M.I.N.D., backend, Neo4j, and separate dashboard are no longer part of the runtime — see *What's deferred* below
 
 See [../README.md](../README.md) for the running-it details as they stand today.
@@ -18,8 +19,8 @@ See [../README.md](../README.md) for the running-it details as they stand today.
 
 These are V.O.I.D. behaviors that contradict the project's stated purpose:
 
-- `stop_session` discards the live bits from the running session and generates 60 fresh random bits to save instead — [../void_service/main.py:53](../void_service/main.py:53)
-- `/visualizations` does the same — generates throwaway data rather than plotting what actually ran — [../void_service/main.py:59](../void_service/main.py:59)
+- ~~`stop_session` discards the live bits from the running session and generates 60 fresh random bits to save instead~~ — fixed in `exec-0002`
+- ~~`/visualizations` does the same — generates throwaway data rather than plotting what actually ran~~ — fixed in `exec-0002` (now `/void/session/{id}/visualization`)
 - Session type (baseline / meditative / control) does not exist as a field; the doctrine requires it (§11.1)
 - No intention capture, no post-session notes; the doctrine asks for both (§5.3, §5.4)
 
@@ -29,7 +30,7 @@ Bring the running system into accord with the doctrine. The full plan: [../instr
 
 - ~~Prune `docker-compose.yml` to V.O.I.D. only~~ — done in `exec-0001`
 - ~~Archive gateway, M.I.N.D., backend, Neo4j, and the separate dashboard on a `platform-archive` branch~~ — done in `exec-0001`
-- Fix the persist/visualize bugs so a session is saved as itself (`exec-0002`)
+- ~~Fix the persist/visualize bugs so a session is saved as itself~~ — done in `exec-0002`
 - Add `session_type`, `intention`, and `notes` to the session model (`exec-0003`)
 - Switch persistence to per-session sidecar folders (`exec-0004`; see [../instructions/phase1/storage-decision.md](../instructions/phase1/storage-decision.md))
 - Add a minimal comparison view across session types (`exec-0005`)
