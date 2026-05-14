@@ -2,7 +2,7 @@
 
 A snapshot of where the project actually is. If this file is stale, that's a bug worth fixing.
 
-**Last updated:** 2026-05-14 (exec-0006-local-html-ui)
+**Last updated:** 2026-05-14 (exec-0007-readme-rewrite)
 
 ## What runs
 
@@ -41,7 +41,7 @@ Bring the running system into accord with the doctrine. The full plan: [../instr
 - ~~Switch persistence to per-session sidecar folders~~ — done in `exec-0004` (see [../instructions/phase1/storage-decision.md](../instructions/phase1/storage-decision.md))
 - ~~Add a minimal comparison view across session types~~ — done in `exec-0005`
 - ~~Serve a small local HTML page from V.O.I.D. itself; retire the separate dashboard service~~ — done in `exec-0006` (the separate dashboard was already archived in `exec-0001`; this pack delivered the page itself)
-- Rewrite the root [../README.md](../README.md) to match the doctrine's tone (`exec-0007`; current acronym expansions break §13.2)
+- ~~Rewrite the root [../README.md](../README.md) to match the doctrine's tone~~ — done in `exec-0007`
 
 ## What's deferred
 
