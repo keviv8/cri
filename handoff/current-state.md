@@ -2,17 +2,15 @@
 
 A snapshot of where the project actually is. If this file is stale, that's a bug worth fixing.
 
-**Last updated:** 2026-05-14 (planning thread; no code changes yet)
+**Last updated:** 2026-05-14 (exec-0001-archive-and-prune-compose)
 
 ## What runs
 
-`docker-compose up --build` brings up six services as configured today:
+`docker-compose up --build` brings up a single service:
 
-- gateway (8000), void (8001), mind (8002), backend (8003), neo4j (7474/7687), dashboard (8005)
+- V.O.I.D. on 8001 (container `cri-void`)
 - V.O.I.D. exposes `/void/start`, `/void/session/{id}/data`, `/void/session/stream`, `/void/session/stop`, `/void/visualizations`
-- The gateway proxies a subset of V.O.I.D. and M.I.N.D. endpoints with a hardcoded JWT secret
-- M.I.N.D. returns hardcoded placeholder strings (12 LOC total)
-- The backend creates User and Session nodes in Neo4j, but nothing else in the system reads or writes that data
+- The gateway, M.I.N.D., backend, Neo4j, and separate dashboard are no longer part of the runtime — see *What's deferred* below
 
 See [../README.md](../README.md) for the running-it details as they stand today.
 
@@ -29,14 +27,14 @@ These are V.O.I.D. behaviors that contradict the project's stated purpose:
 
 Bring the running system into accord with the doctrine. The full plan: [../instructions/phase1/pruning-plan.md](../instructions/phase1/pruning-plan.md). In brief:
 
-- Prune `docker-compose.yml` to V.O.I.D. only
-- Archive gateway, M.I.N.D., backend, Neo4j, and the separate dashboard on a `platform-archive` branch
-- Fix the persist/visualize bugs so a session is saved as itself
-- Add `session_type`, `intention`, and `notes` to the session model
-- Switch persistence to per-session sidecar folders ([../instructions/phase1/storage-decision.md](../instructions/phase1/storage-decision.md))
-- Add a minimal comparison view across session types
-- Serve a small local HTML page from V.O.I.D. itself; retire the separate dashboard service
-- Rewrite the root [../README.md](../README.md) to match the doctrine's tone (the current acronym expansions break §13.2)
+- ~~Prune `docker-compose.yml` to V.O.I.D. only~~ — done in `exec-0001`
+- ~~Archive gateway, M.I.N.D., backend, Neo4j, and the separate dashboard on a `platform-archive` branch~~ — done in `exec-0001`
+- Fix the persist/visualize bugs so a session is saved as itself (`exec-0002`)
+- Add `session_type`, `intention`, and `notes` to the session model (`exec-0003`)
+- Switch persistence to per-session sidecar folders (`exec-0004`; see [../instructions/phase1/storage-decision.md](../instructions/phase1/storage-decision.md))
+- Add a minimal comparison view across session types (`exec-0005`)
+- Serve a small local HTML page from V.O.I.D. itself; retire the separate dashboard service (`exec-0006`)
+- Rewrite the root [../README.md](../README.md) to match the doctrine's tone (`exec-0007`; current acronym expansions break §13.2)
 
 ## What's deferred
 
@@ -49,7 +47,7 @@ Per doctrine §11.4 (*not now*):
 - NATS, vector stores, per-user or super-agent LLMs
 - Astrological metadata and any other interpretive overlays
 
-Deferred ≠ deleted. The earlier code will remain on the `platform-archive` branch (to be created when phase-1 execution begins).
+Deferred ≠ deleted. The earlier code lives on the `platform-archive` branch, created in `exec-0001` at the commit just before the prune and pushed to `origin/platform-archive`. To read or revive any of it: `git checkout platform-archive -- <path>`.
 
 ## What's "maybe never"
 
