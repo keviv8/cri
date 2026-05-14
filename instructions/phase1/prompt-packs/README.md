@@ -17,7 +17,8 @@ The suggested sequencing from [../pruning-plan.md](../pruning-plan.md):
 3. [`exec-0003-session-types-and-intention.md`](exec-0003-session-types-and-intention.md) — landed (`1af0ebf`, 2026-05-14)
 4. [`exec-0004-sidecar-storage.md`](exec-0004-sidecar-storage.md) — landed (`d47e255`, 2026-05-14)
 5. [`exec-0005-comparison-view.md`](exec-0005-comparison-view.md) — landed (`397994d`, 2026-05-14)
-6. [`exec-0006-local-html-ui.md`](exec-0006-local-html-ui.md) — drafted, ready to run
-7. `exec-0007-readme-rewrite` — to draft
+6. [`exec-0006-local-html-ui.md`](exec-0006-local-html-ui.md) — landed (`bdf740d`, 2026-05-14)
+7. [`exec-0007-readme-rewrite.md`](exec-0007-readme-rewrite.md) — drafted, ready to run
+8. `exec-0008-stream-cleanup` — to draft after `exec-0007` lands (retire `/void/session/stream`, redundant since `exec-0002`)
 
 These are drafted one at a time, in planning threads (Dialogue), as each one approaches. Every pack assumes the rules in [../../execution-common.md](../../execution-common.md) are already read at the start of the session.

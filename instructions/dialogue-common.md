@@ -40,6 +40,7 @@ A pack you write becomes the runtime contract for the next Do session. A few dra
 - **Check git tracking before specifying file sweeps.** If a pack will `rm` files, run `git ls-files <those paths>` while drafting. Tracked files produce git-visible deletions when removed; the pack's expected staged set in step 10 must include them, or Do will encounter unexpected staged deletions at runtime. Surprising Do at runtime wastes a round-trip.
 - **Stage by name, not by glob.** A pack telling Do `rm void_service/data/*.csv` invites surprise; `rm -f <file1> <file2> ...` (each listed individually) keeps the blast radius visible at read time. Same rule applies to `git add` instructions.
 - **State the expected `git status` outcome in step 10.** A pack that says "expect seven files staged" makes drift visible immediately. A pack that's silent makes drift invisible until review. Whenever possible, predict the exact staged set.
+- **Re-read the prior exec thread's verification section before drafting verification expectations.** When a new pack predicts what existing sessions, files, or data will look like, don't recall from your own summary — open the actual prior exec thread and read what was recorded. Predictions made from memory often miss details the previous Do session captured carefully (a notes string that was set, an exact file count, a specific value). The cost of re-reading is small; the cost of a wrong prediction is a paused Do session.
 
 ## Close-out
 
