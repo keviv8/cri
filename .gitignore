@@ -65,6 +65,5 @@ visualizations/*.png
 threads/0000-the-long-night.md
 
 # V.O.I.D. session data — runtime/personal, not for version control (doctrine §8.1)
-void_service/data/*.csv
-void_service/data/*.json
-void_service/data/*.png
+# Covers both the legacy flat layout and the per-session sidecar folders under sessions/.
+void_service/data/

@@ -7,7 +7,12 @@ from typing import Literal, Optional
 from fastapi import APIRouter, FastAPI, HTTPException
 from pydantic import BaseModel
 
-from src.data_storage import save_session_meta, save_session_to_csv
+from src.data_storage import (
+    list_sessions_with_meta,
+    save_session_meta,
+    save_session_notes,
+    save_session_to_csv,
+)
 from src.shared_state import rng_sessions
 from src.visualization import plot_binary_distribution
 
@@ -83,18 +88,23 @@ def stop_session(req: SessionStopRequest):
     session["stopped"] = True
     if req.notes is not None:
         session["notes"] = req.notes
-    csv_path = save_session_to_csv(req.session_id, session["start_time"], session["bits"])
-    meta_path = save_session_meta(
-        req.session_id,
-        session["session_type"],
-        session["intention"],
-        session["notes"],
-        session["start_time"],
-        session["bits"],
-    )
+
+    paths = [
+        save_session_to_csv(req.session_id, session["start_time"], session["bits"]),
+        save_session_meta(
+            req.session_id,
+            session["session_type"],
+            session["intention"],
+            session["start_time"],
+            session["bits"],
+        ),
+    ]
+    if session["notes"]:
+        paths.append(save_session_notes(req.session_id, session["notes"]))
+
     return {
         "message": f"Session {req.session_id} stopped.",
-        "saved_to": [csv_path, meta_path],
+        "saved_to": paths,
     }
 
 
@@ -106,6 +116,12 @@ def visualize_session(session_id: str):
     bits_as_ints = [int(b) for b in session["bits"]]
     path = plot_binary_distribution(bits_as_ints, session_id, session["session_type"])
     return {"message": f"Visualization for {session_id} generated.", "saved_to": path}
+
+
+@void_api.get("/sessions")
+def list_sessions():
+    """Return the on-disk session inventory, newest first."""
+    return {"sessions": list_sessions_with_meta()}
 
 
 app.include_router(void_api)
