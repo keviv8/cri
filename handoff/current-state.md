@@ -2,7 +2,7 @@
 
 A snapshot of where the project actually is. If this file is stale, that's a bug worth fixing.
 
-**Last updated:** 2026-05-15 (plan-0001-phase-2-activation — phase 2 now active, use-driven)
+**Last updated:** 2026-05-15 (exec-0001-pivot-to-shared-context — repo published; Claude memory mirrored)
 
 ## What runs
 
@@ -37,7 +37,9 @@ See [../README.md](../README.md) for the running-it details as they stand today.
 
 For the eight-exec journey see [../threads/phase1/](../threads/phase1/) and [../instructions/phase1/](../instructions/phase1/).
 
-**Phase 2 is active (from 2026-05-15) but patient.** Its posture is *use-driven*: §11.2 items (live bit streaming, UI polish, exports, journaling, richer charts, lightweight summaries — per [phases.md](phases.md)) will be drafted into Dialogue / Do packs only as real use surfaces concrete needs. No phase 2 pack has been drafted yet; the instrument is meant to be used while it's earned. Sharing with the intimate circle (phase 3) remains a separate planning concern.
+**Phase 2 is active (from 2026-05-15) but patient.** Its posture is *use-driven*: §11.2 items (live bit streaming, UI polish, exports, journaling, richer charts, lightweight summaries — per [phases.md](phases.md)) will be drafted into Dialogue / Do packs only as real use surfaces concrete needs. The first phase-2 pack (`exec-0001-pivot-to-shared-context`) addressed a workflow concern rather than a §11.2 item: it mirrored the Code-side Claude memory into the repo and published the repo to GitHub so Claude conversations on phone/web see the same context as Claude Code. Sharing with the intimate circle (phase 3) remains a separate planning concern.
+
+As of 2026-05-15, the repo is published to `https://github.com/keviv8/cri.git`. The Code-side Claude memory is mirrored at [`../memory/`](../memory/) so any Claude conversation that can read GitHub (phone, web) sees the same context as Claude Code. The mirror is refreshed at Dialogue close-out per [`../instructions/dialogue-common.md`](../instructions/dialogue-common.md). The long-night record at `threads/0000-the-long-night.md` is gitignored and remains private.
 
 ## What's deferred
 
