@@ -18,6 +18,7 @@ The inquiry is whether disciplined observation of one's own intention, attention
 ## Where to read next
 
 - For the *why*: [what-is-cri.md](what-is-cri.md), then [../docs/cri_architectural_design_doctrine.md](../docs/cri_architectural_design_doctrine.md)
+- For the *Claude memory* mirrored from Claude Code: [`../memory/`](../memory/) — orientation, voice, lexicon, epistemic frame, project memory, feedback. Read at the start of any Claude conversation on CRI.
 - For *how the project came to be this shape*: [salvage-narrative.md](salvage-narrative.md)
 - For *what runs today*: [current-state.md](current-state.md), then [../README.md](../README.md)
 - For *the phases of work ahead*: [phases.md](phases.md)

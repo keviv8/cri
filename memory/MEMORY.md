@@ -1,0 +1,8 @@
+- [User's orientation toward CRI](user_cri_orientation.md) — treats CRI as software + inquiry; favors local-first, small core, humble interpretation; welcomes candid critique
+- [User's epistemic frame for CRI's results](user_cri_epistemic_frame.md) — holds the spectrum between "true randomness" (itself contested) and "universe is listening" woo; don't reflexively deflate or inflate session reports in conversation
+- [User's voice and sharing arc](user_cri_voice_and_circle.md) — literate, reflective; calls ChatGPT "HAL"; share arc self→family→friends→web; daily blocks with breaks
+- [User's lexicon — HAL, C, Dialogue, Do](user_cri_lexicon.md) — HAL=ChatGPT, C=Claude, Dialogue=Planning session, Do=Execution session
+- [CRI doctrine vs. current implementation](project_cri_doctrine_vs_code.md) — doctrine doc is a self-critique of the over-architected 6-service stack; prune toward V.O.I.D.-standalone
+- [CRI doctrine origin — the long night](project_cri_origin_night.md) — doctrine emerged 2026-05-13/14 from a ~7-hour arc (Wargo→Mrityunjaya→field-beyond-both); §9 and §6.1 are load-bearing
+- [Planning thread vs. Execution thread workflow](feedback_planning_execution_split.md) — Dialogue (Planning) produces artifacts AND commits at close; Do (Execution) makes code/runtime changes. Revised 2026-05-14 to require Dialogue close-out commits.
+- [CRI storage decision — sidecars with trip-wire](project_cri_storage_decision.md) — per-session folders are canonical; SQLite deferred until comparison query >200ms or ad-hoc indexes appear

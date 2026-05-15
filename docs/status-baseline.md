@@ -1,3 +1,5 @@
+> **This is a pre-doctrine baseline reference.** It describes the project state from before the doctrine of 2026-05-13 was authored, captured as a snapshot from that point. It is *not* current state — see [`../handoff/current-state.md`](../handoff/current-state.md) for what runs today.
+
 # Status Baseline (Work Order 0 — Phase 0)
 
 ## Baseline Context

@@ -72,6 +72,14 @@ Every Planning session ends with three things:
 
 The close-out commit is not optional. It is the mechanism that makes Planning's output durable and gives Execution a clean starting tree. Skipping it pushes friction onto the next Do session.
 
+**Keep the memory mirror current.** If you wrote to `~/.claude/projects/-Users-vkolla-PycharmProjects-cri/memory/` during the session (via the Write or Edit tool), refresh the in-repo mirror at `memory/` before staging:
+
+```bash
+cp -R ~/.claude/projects/-Users-vkolla-PycharmProjects-cri/memory/. memory/
+```
+
+This keeps phone-Chat (and any Claude reading the repo) current with Code memory. The mirror is a snapshot, not a live link.
+
 ## What Planning produces
 
 For a given session, the standard outputs are:
