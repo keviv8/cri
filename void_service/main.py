@@ -89,14 +89,6 @@ def get_live_rng_data(session_id: str):
     return {"sequence": session["bits"]}
 
 
-@void_api.get("/session/stream")
-def stream_session(session_id: str):
-    session = rng_sessions.get(session_id)
-    if session is None:
-        raise HTTPException(status_code=404, detail=f"Session {session_id} not found.")
-    return {"bits": session["bits"]}
-
-
 @void_api.post("/session/stop")
 def stop_session(req: SessionStopRequest):
     session = rng_sessions.get(req.session_id)

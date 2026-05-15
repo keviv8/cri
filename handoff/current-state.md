@@ -2,7 +2,7 @@
 
 A snapshot of where the project actually is. If this file is stale, that's a bug worth fixing.
 
-**Last updated:** 2026-05-14 (exec-0007-readme-rewrite)
+**Last updated:** 2026-05-15 (exec-0008-stream-cleanup)
 
 ## What runs
 
@@ -10,7 +10,7 @@ A snapshot of where the project actually is. If this file is stale, that's a bug
 
 - V.O.I.D. on 8001 (container `cri-void`)
 - `GET /` serves the local HTML UI (`void_service/ui/index.html`). `GET /healthz` carries the JSON running-message that pre-flight checks rely on. `/static/*` serves the UI's CSS and JS via Starlette's StaticFiles, mounted from `void_service/ui/`.
-- V.O.I.D.'s API: `/void/start`, `/void/session/{id}/data`, `/void/session/stream`, `/void/session/stop`, `/void/session/{id}/visualization`, `/void/session/{id}/visualization-image`, `/void/sessions`, `/void/sessions/{id}`, `/void/comparison`
+- V.O.I.D.'s API: `/void/start`, `/void/session/{id}/data`, `/void/session/stop`, `/void/session/{id}/visualization`, `/void/session/{id}/visualization-image`, `/void/sessions`, `/void/sessions/{id}`, `/void/comparison`
 - `/void/start` requires `session_type` (`baseline` | `meditative` | `control`) and accepts an optional `intention` string. Missing or invalid `session_type` returns 422.
 - `/void/session/stop` takes a JSON body `{"session_id": "...", "notes": "..."}` (notes optional). A stopped session writes per-session sidecar files under `void_service/data/sessions/<id>/`: `sequence.csv` (per-second timestamps from session start), `meta.json` (session_type, intention, start_time, ended_at, bit_count — notes are no longer in this file), and `notes.md` (raw markdown, written only when notes were provided).
 - `/void/session/{id}/visualization` writes `sessions/<id>/visualization.png` with the session type in the title.
