@@ -4,9 +4,9 @@ Phases organize the salvage and growth of CRI into legible milestones. They are 
 
 Phase numbers don't imply hard chronology, but they do imply coherence: phase N is not allowed to depend on something phase N−1 hasn't earned.
 
-## Phase 1 — Local loop honest (current)
+## Phase 1 — Local loop honest (completed 2026-05-15)
 
-Bring V.O.I.D. into accord with the doctrine. At the end of phase 1, V.O.I.D. runs as a single local app and is honest:
+Brought V.O.I.D. into accord with the doctrine. At the close of phase 1, V.O.I.D. runs as a single local app and is honest:
 
 - session types: baseline / meditative / control
 - start, run, stop, and persist the actual session (not throwaway data)
@@ -15,12 +15,15 @@ Bring V.O.I.D. into accord with the doctrine. At the end of phase 1, V.O.I.D. ru
 - comparison view across session types
 - a small local HTML page served by V.O.I.D. itself
 - root README rewritten to match the doctrine's tone
+- no dead-surface endpoints
 
-The platform layer (gateway, M.I.N.D., backend, Neo4j, separate dashboard) is removed from `docker-compose.yml` and archived on a branch.
+The platform layer (gateway, M.I.N.D., backend, Neo4j, separate dashboard) was removed from `docker-compose.yml` and archived on the `platform-archive` branch (pushed to `origin/platform-archive`).
+
+The arc: doctrine authored on the night of 2026-05-13, phase 1 closed 2026-05-15. Eight execs landed against eight Dialogue threads; the journey is preserved in [../threads/phase1/](../threads/phase1/) and [../instructions/phase1/](../instructions/phase1/).
 
 Reference: [../instructions/phase1/pruning-plan.md](../instructions/phase1/pruning-plan.md), [../instructions/phase1/storage-decision.md](../instructions/phase1/storage-decision.md).
 
-## Phase 2 — Local loop polished (planned)
+## Phase 2 — Local loop polished (planned, not yet active)
 
 Things the doctrine §11.2 lists as *optional*. Earned only after phase 1 is durable through real use:
 

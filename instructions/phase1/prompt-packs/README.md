@@ -19,8 +19,8 @@ The suggested sequencing from [../pruning-plan.md](../pruning-plan.md):
 5. [`exec-0005-comparison-view.md`](exec-0005-comparison-view.md) — landed (`397994d`, 2026-05-14)
 6. [`exec-0006-local-html-ui.md`](exec-0006-local-html-ui.md) — landed (`bdf740d`, 2026-05-14)
 7. [`exec-0007-readme-rewrite.md`](exec-0007-readme-rewrite.md) — landed (`7ce324c`, 2026-05-14)
-8. [`exec-0008-stream-cleanup.md`](exec-0008-stream-cleanup.md) — drafted, ready to run
+8. [`exec-0008-stream-cleanup.md`](exec-0008-stream-cleanup.md) — landed (`0c8fd18`, 2026-05-15)
 
-After `exec-0008` lands, phase 1 is closeable on its original list. A short closure Dialogue — likely `plan-0009-phase-1-close` — will audit [../../../handoff/current-state.md](../../../handoff/current-state.md), update [../../../handoff/phases.md](../../../handoff/phases.md), and name what comes next.
+**Phase 1 closed on 2026-05-15** with `plan-0009-phase-1-close`. See [../../../handoff/phases.md](../../../handoff/phases.md) and [../../../threads/phase1/plan-0009-phase-1-close.md](../../../threads/phase1/plan-0009-phase-1-close.md). Phase 2 is *planned but not yet active* — the instrument is meant to be used before more polish is earned.
 
 These are drafted one at a time, in planning threads (Dialogue), as each one approaches. Every pack assumes the rules in [../../execution-common.md](../../execution-common.md) are already read at the start of the session.
