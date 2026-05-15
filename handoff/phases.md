@@ -23,9 +23,9 @@ The arc: doctrine authored on the night of 2026-05-13, phase 1 closed 2026-05-15
 
 Reference: [../instructions/phase1/pruning-plan.md](../instructions/phase1/pruning-plan.md), [../instructions/phase1/storage-decision.md](../instructions/phase1/storage-decision.md).
 
-## Phase 2 — Local loop polished (planned, not yet active)
+## Phase 2 — Local loop polished (active — use-driven, from 2026-05-15)
 
-Things the doctrine §11.2 lists as *optional*. Earned only after phase 1 is durable through real use:
+Phase 2 is the *active* phase, but its specific items are **use-driven** — they get drafted into Dialogue / Do packs as real use surfaces concrete needs, not on a schedule. The doctrine §11.2 lists candidates:
 
 - live bit streaming
 - improved UI polish
@@ -33,6 +33,10 @@ Things the doctrine §11.2 lists as *optional*. Earned only after phase 1 is dur
 - journaling support
 - richer charts
 - lightweight summaries
+
+None are scheduled. None are required. Each lands when a participant's actual experience with V.O.I.D. surfaces it as worth doing — not before. Phase 2's posture is patient.
+
+Activation thread: [../threads/phase2/plan-0001-phase-2-activation.md](../threads/phase2/plan-0001-phase-2-activation.md).
 
 ## Phase 3 — Sharing with the intimate circle (planned)
 

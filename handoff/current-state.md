@@ -2,7 +2,7 @@
 
 A snapshot of where the project actually is. If this file is stale, that's a bug worth fixing.
 
-**Last updated:** 2026-05-15 (plan-0009-phase-1-close — phase 1 closed)
+**Last updated:** 2026-05-15 (plan-0001-phase-2-activation — phase 2 now active, use-driven)
 
 ## What runs
 
@@ -37,7 +37,7 @@ See [../README.md](../README.md) for the running-it details as they stand today.
 
 For the eight-exec journey see [../threads/phase1/](../threads/phase1/) and [../instructions/phase1/](../instructions/phase1/).
 
-**No phase 2 work has started yet.** The instrument is meant to be *used*, not just built. Phase 2 polish (per doctrine §11.2 and [phases.md](phases.md)) can land when it's earned through real use. Sharing with the intimate circle (phase 3) is a separate planning concern.
+**Phase 2 is active (from 2026-05-15) but patient.** Its posture is *use-driven*: §11.2 items (live bit streaming, UI polish, exports, journaling, richer charts, lightweight summaries — per [phases.md](phases.md)) will be drafted into Dialogue / Do packs only as real use surfaces concrete needs. No phase 2 pack has been drafted yet; the instrument is meant to be used while it's earned. Sharing with the intimate circle (phase 3) remains a separate planning concern.
 
 ## What's deferred
 
