@@ -61,8 +61,8 @@ htmlcov/
 data/*.csv
 visualizations/*.png
 
-# CRI planning — private origin record (kept locally, not for the public repo)
-threads/0000-the-long-night.md
+# CRI planning threads — chronological working log kept local (not for the public repo)
+threads/
 
 # V.O.I.D. session data — runtime/personal, not for version control (doctrine §8.1)
 # Covers both the legacy flat layout and the per-session sidecar folders under sessions/.
